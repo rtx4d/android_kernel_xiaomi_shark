@@ -1,6 +1,5 @@
 /*
  * Copyright (c) 2017-2018, The Linux Foundation. All rights reserved.
- * Copyright (C) 2018 XiaoMi, Inc.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2 and
@@ -184,7 +183,8 @@
 			&pcie0_perst_default
 			&pcie0_wake_default>;
 
-		perst-gpio = <&tlmm 35 0>;
+		//Modify becaulse rear aux camera imx376aux gpio conflict, terry.long@blackshark.com, 2017.11.06
+		//perst-gpio = <&tlmm 35 0>;
 		wake-gpio = <&tlmm 37 0>;
 
 		gdsc-vdd-supply = <&pcie_0_gdsc>;
@@ -197,6 +197,7 @@
 		qcom,vreg-cx-voltage-level = <RPMH_REGULATOR_LEVEL_MAX
 						RPMH_REGULATOR_LEVEL_SVS 0>;
 
+		qcom,l1-supported;
 		qcom,l1ss-supported;
 		qcom,aux-clk-sync;
 
@@ -474,6 +475,7 @@
 		qcom,vreg-cx-voltage-level = <RPMH_REGULATOR_LEVEL_MAX
 						RPMH_REGULATOR_LEVEL_NOM 0>;
 
+		qcom,l1-supported;
 		qcom,l1ss-supported;
 		qcom,aux-clk-sync;
 
